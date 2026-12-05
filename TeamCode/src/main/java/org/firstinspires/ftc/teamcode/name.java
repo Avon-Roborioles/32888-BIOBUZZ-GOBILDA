@@ -31,6 +31,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
+import com.qualcomm.robotcore.util.ElapsedTime;
 
 /*
  * This file includes a teleop (driver-controlled) file for the goBILDA® StarterBot with Mecanum
@@ -73,9 +74,11 @@ public class name extends OpMode {
      * in the launch() function to only run the windmill servo when the motor is spinning fast
      * enough to make a successful throw.
      */
-    public final int LAUNCHER_TARGET_VELOCITY = 1250; //2678 RPM
-    public final int LAUNCHER_MIN_VELOCITY = 1200; //2571 RPM
-
+    public final int LAUNCHER_TARGET_VELOCITY = 400; //2678 RPM
+    public final int LAUNCHER_MIN_VELOCITY = 400; //2571 RPM
+    private final ElapsedTime delay_timer = new ElapsedTime();
+    private boolean IsWaiting = false;
+    public final int WINDMILL_PAUSE = 3000; //ms assumption
 
     /*
      * These four variables store the power we need to apply to the motors. In other cases, we may
@@ -214,8 +217,16 @@ public class name extends OpMode {
         launch();
 
         if (gamepad1.right_bumper) {
-            windmillServo.setPower(-1);
-            intakePower += 0.5;
+            if (!IsWaiting);
+            {
+                delay_timer.reset();
+                IsWaiting = true;
+                windmillServo.setPower(-1);
+                intakePower += 0.5;
+            }
+            if (IsWaiting && delay_timer.milliseconds() >=WINDMILL_PAUSE) {
+                IsWaiting = false;
+            }
         } else {
             windmillServo.setPower(0);
         }

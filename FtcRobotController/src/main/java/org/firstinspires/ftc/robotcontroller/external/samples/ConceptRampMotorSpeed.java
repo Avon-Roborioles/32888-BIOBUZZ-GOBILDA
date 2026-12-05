@@ -47,18 +47,18 @@ import com.qualcomm.robotcore.hardware.DcMotor;
  * Remove or comment out the @Disabled line to add this OpMode to the Driver Station OpMode list
  */
 @TeleOp(name = "Concept: Ramp Motor Speed", group = "Concept")
-@Disabled
+//@Disabled
 public class ConceptRampMotorSpeed extends LinearOpMode {
 
     static final double INCREMENT   = 0.01;     // amount to ramp motor each CYCLE_MS cycle
     static final int    CYCLE_MS    =   50;     // period of each cycle
-    static final double MAX_FWD     =  1.0;     // Maximum FWD power applied to motor
-    static final double MAX_REV     = -1.0;     // Maximum REV power applied to motor
+    static final double MAX_FWD     =  0.5;     // Maximum FWD power applied to motor
+    static final double MAX_REV     = -0.5;     // Maximum REV power applied to motor
 
     // Define class members
     DcMotor motor;
     double  power   = 0;
-    boolean rampUp  = true;
+    boolean rampUp  = false;
 
 
     @Override
@@ -66,7 +66,7 @@ public class ConceptRampMotorSpeed extends LinearOpMode {
 
         // Connect to motor (Assume standard left wheel)
         // Change the text in quotes to match any motor name on your robot.
-        motor = hardwareMap.get(DcMotor.class, "left_drive");
+        motor = hardwareMap.get(DcMotor.class, "launcher");
 
         // Wait for the start button
         telemetry.addData(">", "Press Start to run Motors." );
