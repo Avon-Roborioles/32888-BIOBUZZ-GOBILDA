@@ -74,8 +74,8 @@ public class name extends OpMode {
      * in the launch() function to only run the windmill servo when the motor is spinning fast
      * enough to make a successful throw.
      */
-    public final int LAUNCHER_TARGET_VELOCITY = 400; //2678 RPM
-    public final int LAUNCHER_MIN_VELOCITY = 400; //2571 RPM
+    public final int LAUNCHER_TARGET_VELOCITY = 300; //2678 RPM
+    public final int LAUNCHER_MIN_VELOCITY = 300; //2571 RPM
     private final ElapsedTime delay_timer = new ElapsedTime();
     private boolean IsWaiting = false;
     public final int WINDMILL_PAUSE = 3000; //ms assumption
@@ -217,16 +217,14 @@ public class name extends OpMode {
         launch();
 
         if (gamepad1.right_bumper) {
-            if (!IsWaiting);
-            {
-                delay_timer.reset();
-                IsWaiting = true;
-                windmillServo.setPower(-1);
-                intakePower += 0.5;
+            try {
+                Thread.sleep(WINDMILL_PAUSE);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
             }
-            if (IsWaiting && delay_timer.milliseconds() >=WINDMILL_PAUSE) {
-                IsWaiting = false;
-            }
+
+            windmillServo.setPower(-1);
+            intakePower += 0.5;
         } else {
             windmillServo.setPower(0);
         }
